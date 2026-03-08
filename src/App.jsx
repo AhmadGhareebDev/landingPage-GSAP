@@ -1,13 +1,17 @@
 import { ScrollTrigger , SplitText } from "gsap/all"
 import gsap from "gsap"
+import NavBar from "./components/NavBar"
+import Hero from "./components/Hero"
 gsap.registerPlugin(ScrollTrigger , SplitText)
 
 function App() {
 
   return (
-    <div className="flex-center h-screen">
-    <h1 className='bg-amber-500'>HELLO NIGGRO</h1>
-    </div>
+    <main>
+      <NavBar/>
+      <Hero/>
+      <div className="h-dvh"></div>
+    </main>
   )
 }
 
