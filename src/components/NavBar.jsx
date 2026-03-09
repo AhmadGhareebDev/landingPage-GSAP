@@ -20,23 +20,28 @@ function NavBar() {
 
 
   return (
-    <nav>
-        <div>
-            <img src="/images/logo.png" alt="" />
-            <a href="#home" className='flex items-center gap-2'><p>Vite Drinks</p></a>
-        </div>
+    <nav className='flex flex-col fixed z-50 w-full'>
+        <div className="flex items-center justify-between ml-2 gap-5 py-5 lg:px-0 px-5 container mx-auto flex-wrap">
+            <div className="flex items-center gap-2">
+                <img 
+                    src="/images/logo.png" 
+                    alt="Vite Drinks logo" 
+                />
+                <p className="font-modern-negra text-3xl -mb-2">Vite Drinks</p>
+            </div>
 
-        <ul>
-            {
-                navLinks.map(link => (
+            <ul className="flex lg:gap-12 gap-7 md:mr-4 justify-center w-full md:w-auto">
+                {navLinks.map(link => (
                     <li key={link.id}>
-                        <a href={`#${link.id}`}>{link.title}</a>
+                        <a href={`#${link.id}`} className="cursor-pointer text-nowrap md:text-base text-sm">
+                            {link.title}
+                        </a>
                     </li>
-                ))
-            }
-        </ul>
+                ))}
+            </ul>
+        </div>
     </nav>
-  )
+)
 }
 
 export default NavBar

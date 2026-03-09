@@ -1,9 +1,13 @@
-import React from 'react'
+import { useRef } from 'react'
 import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
+import { useGSAP  } from '@gsap/react'
 import  { SplitText , ScrollTrigger} from 'gsap/all'
+import { useMediaQuery } from 'react-responsive'
 
 const Hero = () => {
+
+    const videoRef = useRef()
+    const isMobile = useMediaQuery({maxWidth: 767});
 
     useGSAP(() => {
 
@@ -40,6 +44,27 @@ const Hero = () => {
         })
         .to('.right-leaf',  { y: 200  } , 0)
         .to('.left-leaf' , { y:-200 , rotation: -15 , x:-30 } , 0);
+
+        const startVal = isMobile ? 'top 50%' : 'center 60%';
+        const endVal = isMobile ? '120% top' : 'bottom top';
+
+        let vtl = gsap.timeline({
+            scrollTrigger: {
+                trigger: 'video',
+                start: startVal,
+                end: endVal,
+                scrub: true,
+                pin: true
+                
+            }
+        });
+
+        videoRef.current.onloadedmetadata = () => {
+            vtl.to(videoRef.current , {
+                currentTime: videoRef.current.duration
+            })
+        }
+        
 
     }, [])
   return (
@@ -78,6 +103,19 @@ const Hero = () => {
             </div>
 
         </section>
+
+        <div className=' absolute inset-0 video'>
+            <video 
+
+            ref={videoRef}
+            src="/videos/output.mp4"
+            muted
+            playsInline
+            preload='auto'
+             />
+
+
+        </div>
     </>
   )
 }

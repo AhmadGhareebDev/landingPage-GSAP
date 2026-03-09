@@ -10,7 +10,6 @@ function App() {
     <main>
       <NavBar/>
       <Hero/>
-      <div className="h-dvh"></div>
     </main>
   )
 }
